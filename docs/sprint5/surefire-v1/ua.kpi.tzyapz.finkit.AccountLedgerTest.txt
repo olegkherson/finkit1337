@@ -1,0 +1,103 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.finkit.AccountLedgerTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.403 s <<< FAILURE! -- in ua.kpi.tzyapz.finkit.AccountLedgerTest
+ua.kpi.tzyapz.finkit.AccountLedgerTest.withdraw_amountAboveBalance_throwsAndLeavesBalanceUnchanged -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: За SRS-1.1 (BL-70) спроба зняття суми 100.01 понад баланс 100.00 має кидати IllegalArgumentException ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.IllegalStateException>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.withdraw_amountAboveBalance_throwsAndLeavesBalanceUnchanged(AccountLedgerTest.java:198)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	Suppressed: org.opentest4j.AssertionFailedError: За SRS-1.1 (BL-70) спроба зняття суми 100.01 понад баланс 100.00 має кидати IllegalArgumentException ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.IllegalStateException>
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+		at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+		at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+		at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+		at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$withdraw_amountAboveBalance_throwsAndLeavesBalanceUnchanged$24(AccountLedgerTest.java:199)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:215)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:727)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+	Caused by: java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+		at ua.kpi.tzyapz.finkit.AccountLedger.withdraw(AccountLedger.java:40)
+		at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$withdraw_amountAboveBalance_throwsAndLeavesBalanceUnchanged$23(AccountLedgerTest.java:201)
+		at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+		... 19 more
+
+ua.kpi.tzyapz.finkit.AccountLedgerTest.withdraw_exactFullBalance_setsBalanceToZero -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Зняття суми, що дорівнює поточному балансу 250.00, не є овердрафтом і має виконуватися ==> Unexpected exception thrown: java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:40)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3187)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.withdraw_exactFullBalance_setsBalanceToZero(AccountLedgerTest.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+Caused by: java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+	at ua.kpi.tzyapz.finkit.AccountLedger.withdraw(AccountLedger.java:40)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$withdraw_exactFullBalance_setsBalanceToZero$9(AccountLedgerTest.java:104)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	... 6 more
+
+ua.kpi.tzyapz.finkit.AccountLedgerTest.history_multipleOperations_returnsChronologicalOrder -- Time elapsed: 0.063 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: Першим записом має бути початкове зарахування 100.00 ==> expected: <LedgerEntry[type=DEPOSIT, amount=100.00, balanceAfter=100.00]> but was: <LedgerEntry[type=DEPOSIT, amount=50.00, balanceAfter=120.00]>
+	org.opentest4j.AssertionFailedError: Третім записом має бути зарахування 50.00 із балансом 120.00 ==> expected: <LedgerEntry[type=DEPOSIT, amount=50.00, balanceAfter=120.00]> but was: <LedgerEntry[type=DEPOSIT, amount=100.00, balanceAfter=100.00]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.history_multipleOperations_returnsChronologicalOrder(AccountLedgerTest.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	Suppressed: org.opentest4j.AssertionFailedError: Першим записом має бути початкове зарахування 100.00 ==> expected: <LedgerEntry[type=DEPOSIT, amount=100.00, balanceAfter=100.00]> but was: <LedgerEntry[type=DEPOSIT, amount=50.00, balanceAfter=120.00]>
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+		at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+		at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+		at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+		at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+		at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$history_multipleOperations_returnsChronologicalOrder$14(AccountLedgerTest.java:137)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:215)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:727)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+	Suppressed: org.opentest4j.AssertionFailedError: Третім записом має бути зарахування 50.00 із балансом 120.00 ==> expected: <LedgerEntry[type=DEPOSIT, amount=50.00, balanceAfter=120.00]> but was: <LedgerEntry[type=DEPOSIT, amount=100.00, balanceAfter=100.00]>
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+		at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+		at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+		at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+		at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+		at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$history_multipleOperations_returnsChronologicalOrder$16(AccountLedgerTest.java:147)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:215)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:727)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+

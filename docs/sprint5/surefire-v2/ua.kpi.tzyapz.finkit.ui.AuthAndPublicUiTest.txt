@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.finkit.ui.AuthAndPublicUiTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.99 s -- in ua.kpi.tzyapz.finkit.ui.AuthAndPublicUiTest
