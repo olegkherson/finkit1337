@@ -22,7 +22,7 @@
 ### 1.2 Обсяг
 
 До обсягу регресійного тестування входять:
-- **Модуль бізнес-логіки `finkit-module:2.0.0`** (`D:\Tzaps\sprint5\code\modules\finkit\v2`): класи `LoanCalculator`, `TransferValidator`, `AccountLedger`, `TransferError`, `LedgerEntry` (відповідність вимогам `BL-10...BL-80`, включно з перевіркою стану `BL-60` / `resources/recipients.csv`).
+- **Модуль бізнес-логіки `finkit-module:2.0.0`** (`code/modules/finkit/v2`, `src/main/java/ua/kpi/tzyapz/finkit/`): класи `LoanCalculator`, `TransferValidator`, `AccountLedger`, `TransferError`, `LedgerEntry` (відповідність вимогам `BL-10...BL-80`, включно з перевіркою стану `BL-60` / `resources/recipients.csv`).
 - **Вебзастосунок demo ParaBank** (`https://parabank.parasoft.com/parabank/`): поточний стан розгорнутого стенда за всіма функціональними (`F-10...F-160`), інтерфейсними (`GUI-10...GUI-80`) та перевірюваними нефункціональними (`P-10`, `S-10`, `S-20`, `U-10`, `U-20`) вимогами `SRS-1.1`.
 - **Повний регресійний набір:** 40 ручних тест-кейсів, 25 модульних тестів JUnit 5 (69 викликів Surefire), 10 сценаріїв Selenium WebDriver (`@Tag("ui")`) та повторна верифікація 31 відкритого дефекту трекера.
 
