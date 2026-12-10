@@ -51,27 +51,31 @@
 
 ---
 
-## 4. Інструкція локального запуску тестів Maven (`finkit/v2`)
+## 4. Інструкція запуску тестів Maven (`finkit/v2`)
 
-Збірка та запуск виконуються з кореня робочого каталогу (вимоги: JDK `17+`, перевірено на JDK `23`; Apache Maven `3.9.x`, у локальному середовищі `\apache-maven\bin\mvn.cmd`):
+Збірка та запуск виконуються з кореневого каталогу проєкту (вимоги: JDK `17+`, перевірено на JDK `23`; Apache Maven `3.9.x`, у разі використання портативного Maven - шлях до `mvn.cmd` / `mvn`):
 
 1. **Запуск юніт-тестів JUnit 5 (offline, без `@Tag("ui")`):**
    ```powershell
-   cd D:\Tzaps\sprint5_work
-   $env:JAVA_HOME = "C:\Program Files\Java\jdk-23"
-   D:\Tzaps\tools\apache-maven\bin\mvn.cmd test
+   $env:JAVA_HOME = "<шлях_до_JDK_17+>"
+   mvn clean test
    ```
    **Очікуваний результат на `finkit/v2`:** `Tests run: 69, Failures: 6, Errors: 0, Skipped: 0` (`BUILD FAILURE` за ~4.5 с: `LoanCalculatorTest` `29/29 Passed`, `AccountLedgerTest` `9/11` [`СМ-3`, `АО-3`], `TransferValidatorTest` `25/29` [`ІТ-1`, `ІТ-3`, `КТ-3`, `АО-2`]).
 
 2. **Запуск лише UI-тестів WebDriver у headless Chrome (потрібний доступ до demo ParaBank):**
    ```powershell
-   D:\Tzaps\tools\apache-maven\bin\mvn.cmd test -DexcludedGroups=none -Dtest="*UiTest"
+   mvn test -DexcludedGroups=none -Dtest="*UiTest"
    ```
    **Очікуваний результат:** `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`).
 
 3. **Повний комбінований прогін (`69` юніт + `10` UI):**
    ```powershell
-   D:\Tzaps\tools\apache-maven\bin\mvn.cmd test -DexcludedGroups=none
+   mvn test -DexcludedGroups=none
    ```
    **Очікуваний результат:** `Tests run: 79, Failures: 6, Errors: 0, Skipped: 0`.
 
+---
+
+## 5. Синхронізація з репозиторієм і трекером
+
+Усі фінальні артефакти Спринту 5 розміщено у `docs/sprint5/`, оновлення статусів дефектів синхронізовано у трекері GitHub Issues (`#13...#43`, а також нові `#45` `BUG-M09` і `#46` `BUG-026`), а артефакти Спринтів 1-4 (`docs/sprint1...sprint4/`) та автотести (`src/test/`) залишено без змін.
